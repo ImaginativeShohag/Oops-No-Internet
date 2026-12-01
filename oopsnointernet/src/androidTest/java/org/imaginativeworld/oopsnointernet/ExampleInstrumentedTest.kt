@@ -19,8 +19,8 @@ import org.junit.runner.RunWith
 class ExampleInstrumentedTest {
     @Test
     fun useAppContext() {
-        // Context of the app under test.
+        // A library has no app of its own, so this is the test APK's context.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("org.imaginativeworld.oopsnointernet", appContext.packageName)
+        assertEquals("org.imaginativeworld.oopsnointernet.test", appContext.packageName)
     }
 }

@@ -201,13 +201,10 @@ class NoInternetDialogPendulum private constructor(
             }
         }
 
-        fun build(): NoInternetDialogPendulum {
-            return NoInternetDialogPendulum(
-                activity,
-                lifecycle,
-                dialogProperties
-            )
-        }
-
+        fun build(): NoInternetDialogPendulum = NoInternetDialogPendulum(
+            activity,
+            lifecycle,
+            dialogProperties,
+        )
     }
 }

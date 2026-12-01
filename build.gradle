@@ -21,8 +21,7 @@ subprojects {
     spotless {
         kotlin {
             target '**/*.kt'
-            targetExclude "${layout.buildDirectory}/**/*.kt"
-            targetExclude 'bin/**/*.kt'
+            targetExclude '**/build/**/*.kt', 'bin/**/*.kt'
 
             // The license header is a top-level `/** */` block, which ktlint 1.x flags as a dangling KDoc.
             ktlint().editorConfigOverride(['ktlint_standard_kdoc': 'disabled'])

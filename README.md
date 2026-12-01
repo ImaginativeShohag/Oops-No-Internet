@@ -5,7 +5,7 @@ Simple no Internet dialogs and snackbar, which will automatically appear and dis
 [![Developer](https://img.shields.io/badge/Maintainer-ImaginativeShohag-green)](https://github.com/ImaginativeShohag)
 [![GitHub release](https://img.shields.io/github/release/ImaginativeShohag/Oops-No-Internet.svg)](https://github.com/ImaginativeShohag/Oops-No-Internet/releases)
 [![Android Arsenal]( https://img.shields.io/badge/Android%20Arsenal-Oops!%20No%20Internet!-green.svg?style=flat)]( https://android-arsenal.com/details/1/8005 )
-[![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=21)
+[![API](https://img.shields.io/badge/API-23%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=23)
 
 ## Previews
 
@@ -53,8 +53,8 @@ android {
     // ...
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 }
 
@@ -62,13 +62,13 @@ dependencies {
     // ...
     
     // Material Components for Android. Replace the version with the latest version of Material Components library.
-    implementation 'com.google.android.material:material:1.2.1'
+    implementation 'com.google.android.material:material:1.14.0'
 
-    implementation 'org.imaginativeworld.oopsnointernet:oopsnointernet:2.0.0'
+    implementation 'org.imaginativeworld.oopsnointernet:oopsnointernet:2.1.0'
 }
 ```
 
-**Note 0.** Minimum SDK for this library is **API 21** (Android 5.0 Lollipop).
+**Note 0.** Minimum SDK for this library is **API 23** (Android 6.0 Marshmallow), and your application has to use **compileSdk 37** or higher.
 
 **Note 1.** Your application has to use **AndroidX** to use this library.
 
@@ -283,6 +283,18 @@ Library name credit goes to Fahima Lamia Neha.
 The icons and images used in the sample project are from freepik.com and flaticon.com.
 
 ## Changelog
+
+### 2.1.0
+
+* ⚠️ **Breaking:** Minimum SDK raised from API 21 to **API 23** (Android 6.0 Marshmallow), as required by the latest AndroidX and Material Components.
+* ⚠️ Applications using the library must now compile against **API 37** (`compileSdk 37`). The library is now compiled for Java 17.
+* **Fixed:** `ConnectionCallback` is now always called on the main thread when the connection comes back.
+* **Fixed:** The dialogs and snackbar no longer appear because of an outdated check after the connection is back.
+* **Fixed:** `NoInternetSnackbarFire` no longer shows an outdated message after resuming.
+* **Fixed:** `FireSnackbar` is no longer hidden when the action text is empty.
+* **Changed:** AndroidX, Material Components, Coroutines and other dependencies upgraded to the latest version.
+* **Changed:** Android Gradle Plugin 9.5.3 (with built-in Kotlin), Kotlin 2.4.21 and Gradle 9.9.3.
+* **Changed:** Migrated to Dokka Gradle Plugin v2. API docs are now generated with `./gradlew :dokkaGenerate`.
 
 ### 2.0.0
 

@@ -134,151 +134,150 @@ class NoInternetDialogSignal private constructor(
             // ----------------------------------------------------------------
             // Signals
             // ----------------------------------------------------------------
-            valueAnimators.add(ValueAnimator.ofFloat(0f, 0f, 1f).apply {
-                duration = 5000
-                repeatCount = ValueAnimator.INFINITE
-                startDelay = 0
-                addUpdateListener {
+            valueAnimators.add(
+                ValueAnimator.ofFloat(0f, 0f, 1f).apply {
+                    duration = 5000
+                    repeatCount = ValueAnimator.INFINITE
+                    startDelay = 0
+                    addUpdateListener {
+                        binding.circleViewOne.scaleX = it.animatedValue as Float
+                        binding.circleViewOne.scaleY = it.animatedValue as Float
 
-                    binding.circleViewOne.scaleX = it.animatedValue as Float
-                    binding.circleViewOne.scaleY = it.animatedValue as Float
+                        binding.circleViewOne.alpha = 1 - it.animatedValue as Float
+                    }
+                    start()
+                },
+            )
 
-                    binding.circleViewOne.alpha = 1 - it.animatedValue as Float
+            valueAnimators.add(
+                ValueAnimator.ofFloat(0f, 0f, 1f).apply {
+                    duration = 5000
+                    repeatCount = ValueAnimator.INFINITE
+                    startDelay = 600
+                    addUpdateListener {
+                        binding.circleViewTwo.scaleX = it.animatedValue as Float
+                        binding.circleViewTwo.scaleY = it.animatedValue as Float
 
-                }
-                start()
-            })
+                        binding.circleViewTwo.alpha = 1 - it.animatedValue as Float
+                    }
+                    start()
+                },
+            )
 
-            valueAnimators.add(ValueAnimator.ofFloat(0f, 0f, 1f).apply {
-                duration = 5000
-                repeatCount = ValueAnimator.INFINITE
-                startDelay = 600
-                addUpdateListener {
+            valueAnimators.add(
+                ValueAnimator.ofFloat(0f, 0f, 1f).apply {
+                    duration = 5000
+                    repeatCount = ValueAnimator.INFINITE
+                    startDelay = 1200
+                    addUpdateListener {
+                        binding.circleViewThree.scaleX = it.animatedValue as Float
+                        binding.circleViewThree.scaleY = it.animatedValue as Float
 
-                    binding.circleViewTwo.scaleX = it.animatedValue as Float
-                    binding.circleViewTwo.scaleY = it.animatedValue as Float
-
-                    binding.circleViewTwo.alpha = 1 - it.animatedValue as Float
-
-                }
-                start()
-            })
-
-            valueAnimators.add(ValueAnimator.ofFloat(0f, 0f, 1f).apply {
-                duration = 5000
-                repeatCount = ValueAnimator.INFINITE
-                startDelay = 1200
-                addUpdateListener {
-
-                    binding.circleViewThree.scaleX = it.animatedValue as Float
-                    binding.circleViewThree.scaleY = it.animatedValue as Float
-
-                    binding.circleViewThree.alpha = 1 - it.animatedValue as Float
-
-                }
-                start()
-            })
-
+                        binding.circleViewThree.alpha = 1 - it.animatedValue as Float
+                    }
+                    start()
+                },
+            )
 
             // ----------------------------------------------------------------
             // Airplane
             // ----------------------------------------------------------------
             if (NoInternetUtils.isAirplaneModeOn(activity)) {
-                valueAnimators.add(ValueAnimator.ofFloat(1f, .65f, 1f).apply {
-                    duration = 5000
-                    repeatCount = ValueAnimator.INFINITE
-                    startDelay = 0
-                    addUpdateListener {
-
-                        binding.imgAirplane.scaleX = it.animatedValue as Float
-                        binding.imgAirplane.scaleY = it.animatedValue as Float
-
-                    }
-                    start()
-                })
-
-                valueAnimators.add(ValueAnimator.ofFloat(1f, .4f, 1f).apply {
-                    duration = 5000
-                    repeatCount = ValueAnimator.INFINITE
-                    startDelay = 0
-                    addUpdateListener {
-
-                        binding.imgAirplane.alpha = it.animatedValue as Float
-
-                    }
-                    start()
-                })
-
-                valueAnimators.add(ValueAnimator.ofFloat(
-                    -(dialogWidth * .6).toFloat(),
-                    (dialogWidth * .6).toFloat()
-                )
-                    .apply {
-                        duration = 7000
+                valueAnimators.add(
+                    ValueAnimator.ofFloat(1f, .65f, 1f).apply {
+                        duration = 5000
                         repeatCount = ValueAnimator.INFINITE
                         startDelay = 0
                         addUpdateListener {
-
-                            binding.imgAirplane.translationX = it.animatedValue as Float
-
+                            binding.imgAirplane.scaleX = it.animatedValue as Float
+                            binding.imgAirplane.scaleY = it.animatedValue as Float
                         }
                         start()
-                    })
+                    },
+                )
+
+                valueAnimators.add(
+                    ValueAnimator.ofFloat(1f, .4f, 1f).apply {
+                        duration = 5000
+                        repeatCount = ValueAnimator.INFINITE
+                        startDelay = 0
+                        addUpdateListener {
+                            binding.imgAirplane.alpha = it.animatedValue as Float
+                        }
+                        start()
+                    },
+                )
+
+                valueAnimators.add(
+                    ValueAnimator.ofFloat(
+                        -(dialogWidth * .6).toFloat(),
+                        (dialogWidth * .6).toFloat(),
+                    )
+                        .apply {
+                            duration = 7000
+                            repeatCount = ValueAnimator.INFINITE
+                            startDelay = 0
+                            addUpdateListener {
+                                binding.imgAirplane.translationX = it.animatedValue as Float
+                            }
+                            start()
+                        },
+                )
             }
 
             // ----------------------------------------------------------------
             // Clouds
             // ----------------------------------------------------------------
-            valueAnimators.add(ValueAnimator.ofFloat(
-                (dialogWidth * .6).toFloat(),
-                -(dialogWidth * .6).toFloat()
+            valueAnimators.add(
+                ValueAnimator.ofFloat(
+                    (dialogWidth * .6).toFloat(),
+                    -(dialogWidth * .6).toFloat(),
+                )
+                    .apply {
+                        duration = Random.nextLong(8000, 16000)
+                        repeatCount = ValueAnimator.INFINITE
+                        startDelay = Random.nextLong(0, 5000)
+                        interpolator = LinearInterpolator()
+                        addUpdateListener {
+                            binding.imgCloudOne.translationX = it.animatedValue as Float
+                        }
+                        start()
+                    },
             )
-                .apply {
-                    duration = Random.nextLong(8000, 16000)
-                    repeatCount = ValueAnimator.INFINITE
-                    startDelay = Random.nextLong(0, 5000)
-                    interpolator = LinearInterpolator()
-                    addUpdateListener {
 
-                        binding.imgCloudOne.translationX = it.animatedValue as Float
-
-                    }
-                    start()
-                })
-
-            valueAnimators.add(ValueAnimator.ofFloat(
-                (dialogWidth * .6).toFloat(),
-                -(dialogWidth * .6).toFloat()
+            valueAnimators.add(
+                ValueAnimator.ofFloat(
+                    (dialogWidth * .6).toFloat(),
+                    -(dialogWidth * .6).toFloat(),
+                )
+                    .apply {
+                        duration = Random.nextLong(8000, 16000)
+                        repeatCount = ValueAnimator.INFINITE
+                        startDelay = Random.nextLong(0, 5000)
+                        interpolator = LinearInterpolator()
+                        addUpdateListener {
+                            binding.imgCloudTwo.translationX = it.animatedValue as Float
+                        }
+                        start()
+                    },
             )
-                .apply {
-                    duration = Random.nextLong(8000, 16000)
-                    repeatCount = ValueAnimator.INFINITE
-                    startDelay = Random.nextLong(0, 5000)
-                    interpolator = LinearInterpolator()
-                    addUpdateListener {
 
-                        binding.imgCloudTwo.translationX = it.animatedValue as Float
-
-                    }
-                    start()
-                })
-
-            valueAnimators.add(ValueAnimator.ofFloat(
-                (dialogWidth * .6).toFloat(),
-                -(dialogWidth * .6).toFloat()
+            valueAnimators.add(
+                ValueAnimator.ofFloat(
+                    (dialogWidth * .6).toFloat(),
+                    -(dialogWidth * .6).toFloat(),
+                )
+                    .apply {
+                        duration = Random.nextLong(8000, 16000)
+                        repeatCount = ValueAnimator.INFINITE
+                        startDelay = Random.nextLong(0, 5000)
+                        interpolator = LinearInterpolator()
+                        addUpdateListener {
+                            binding.imgCloudThree.translationX = it.animatedValue as Float
+                        }
+                        start()
+                    },
             )
-                .apply {
-                    duration = Random.nextLong(8000, 16000)
-                    repeatCount = ValueAnimator.INFINITE
-                    startDelay = Random.nextLong(0, 5000)
-                    interpolator = LinearInterpolator()
-                    addUpdateListener {
-
-                        binding.imgCloudThree.translationX = it.animatedValue as Float
-
-                    }
-                    start()
-                })
         }
     }
 
@@ -352,13 +351,10 @@ class NoInternetDialogSignal private constructor(
             }
         }
 
-        fun build(): NoInternetDialogSignal {
-            return NoInternetDialogSignal(
-                activity,
-                lifecycle,
-                dialogProperties
-            )
-        }
-
+        fun build(): NoInternetDialogSignal = NoInternetDialogSignal(
+            activity,
+            lifecycle,
+            dialogProperties,
+        )
     }
 }

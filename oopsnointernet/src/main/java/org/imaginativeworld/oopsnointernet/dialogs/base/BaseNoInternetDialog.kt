@@ -22,16 +22,19 @@ abstract class BaseNoInternetDialog(
     private val activity: Activity,
     private val lifecycle: Lifecycle,
     private val dialogProperties: BaseDialogProperties,
-    @StyleRes themeResId: Int
-) : Dialog(activity, themeResId), LifecycleObserver {
+    @StyleRes themeResId: Int,
+) : Dialog(activity, themeResId),
+    LifecycleObserver {
+
+    private companion object {
+        private const val TAG = "BaseNoInternetDialog"
+    }
 
     constructor(
         activity: Activity,
         lifecycle: Lifecycle,
-        dialogProperties: BaseDialogProperties
+        dialogProperties: BaseDialogProperties,
     ) : this(activity, lifecycle, dialogProperties, 0)
-
-    private val TAG = "BaseNoInternetDialog"
 
     private var noInternetObserveComponent: NoInternetObserveComponent
 

@@ -19,11 +19,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.imaginativeworld.oopsnointernet.utils.LogUtils
 import org.imaginativeworld.oopsnointernet.utils.NoInternetUtils
+import kotlin.coroutines.CoroutineContext
 
 class NoInternetObserveComponent(
     private val applicationContext: Context,
     lifecycle: Lifecycle,
-    private val listener: NoInternetObserverListener
+    private val listener: NoInternetObserverListener,
 ) : LifecycleObserver {
 
     companion object {
@@ -89,12 +90,14 @@ class NoInternetObserveComponent(
         LogUtils.d(TAG, "getConnectivityManagerCallback")
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-
             connectivityManagerCallback = object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) {
                     LogUtils.d(TAG, "onAvailable(): $network")
 
-                    listener.onConnected()
+                    // The callback runs on a background thread, but the listener updates views.
+                    launchJob(Dispatchers.Main) {
+                        listener.onConnected()
+                    }
                 }
 
                 override fun onLost(network: Network) {
@@ -118,9 +121,9 @@ class NoInternetObserveComponent(
     private fun checkInternetAndInvokeListener() {
         LogUtils.d(TAG, "checkInternetAndInvokeListener")
 
-        currentJob = coroutineScope.launch {
-            val hasActiveConnection = NoInternetUtils.isConnectedToInternet(applicationContext)
-                    && NoInternetUtils.hasActiveInternetConnection()
+        launchJob(Dispatchers.IO) {
+            val hasActiveConnection = NoInternetUtils.isConnectedToInternet(applicationContext) &&
+                NoInternetUtils.hasActiveInternetConnection()
 
             if (!hasActiveConnection) {
                 launch(Dispatchers.Main) {
@@ -128,6 +131,15 @@ class NoInternetObserveComponent(
                 }
             }
         }
+    }
+
+    /**
+     * Replace the running job, so that an outdated connection state never reaches the listener.
+     */
+    @Synchronized
+    private fun launchJob(context: CoroutineContext, block: suspend CoroutineScope.() -> Unit) {
+        currentJob?.cancel()
+        currentJob = coroutineScope.launch(context, block = block)
     }
 
     /**

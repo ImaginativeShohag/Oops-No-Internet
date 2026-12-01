@@ -32,13 +32,11 @@ object NoInternetUtils {
      * Check if the device is in airplane mode.
      */
     @JvmStatic
-    fun isAirplaneModeOn(context: Context): Boolean {
-        return Settings.Global.getInt(
-            context.contentResolver,
-            Settings.Global.AIRPLANE_MODE_ON,
-            0
-        ) != 0
-    }
+    fun isAirplaneModeOn(context: Context): Boolean = Settings.Global.getInt(
+        context.contentResolver,
+        Settings.Global.AIRPLANE_MODE_ON,
+        0,
+    ) != 0
 
     /**
      * Ping google.com to check if the internet connection is active.
