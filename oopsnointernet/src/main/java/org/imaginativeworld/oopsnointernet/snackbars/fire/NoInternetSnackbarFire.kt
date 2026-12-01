@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.snackbars.fire
 
 import android.view.ViewGroup
@@ -133,7 +137,7 @@ class NoInternetSnackbarFire(
 
     class Builder(
         private val parent: ViewGroup,
-        private val lifecycle: Lifecycle
+        private val lifecycle: Lifecycle,
     ) {
         val snackbarProperties = SnackbarPropertiesFire(
             connectionCallback = null,

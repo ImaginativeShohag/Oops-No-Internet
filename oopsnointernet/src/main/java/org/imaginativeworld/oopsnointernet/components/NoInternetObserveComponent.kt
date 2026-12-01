@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.components
 
 import android.content.Context
@@ -49,7 +53,7 @@ class NoInternetObserveComponent(
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> {
                 connectivityManager.registerDefaultNetworkCallback(
-                    getConnectivityManagerCallback()
+                    getConnectivityManagerCallback(),
                 )
             }
 
@@ -60,11 +64,10 @@ class NoInternetObserveComponent(
                     .addTransportType(android.net.NetworkCapabilities.TRANSPORT_ETHERNET)
                 connectivityManager.registerNetworkCallback(
                     builder.build(),
-                    getConnectivityManagerCallback()
+                    getConnectivityManagerCallback(),
                 )
             }
         }
-
     }
 
     private fun updateConnection() {
@@ -158,7 +161,6 @@ class NoInternetObserveComponent(
 
         listener.onStop()
     }
-
 
     interface NoInternetObserverListener {
         fun onStart()

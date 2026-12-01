@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.dialogs.pendulum
 
 import android.app.Activity
@@ -16,7 +20,7 @@ import org.imaginativeworld.oopsnointernet.utils.fixWidth
 class NoInternetDialogPendulum private constructor(
     private val activity: Activity,
     lifecycle: Lifecycle,
-    private val dialogProperties: DialogPropertiesPendulum
+    private val dialogProperties: DialogPropertiesPendulum,
 ) : BaseNoInternetDialog(activity, lifecycle, dialogProperties, R.style.Dialog_Pendulum),
     View.OnClickListener {
 
@@ -59,7 +63,6 @@ class NoInternetDialogPendulum private constructor(
 
     private fun updateViews(isAirplaneModeOn: Boolean) {
         if (isAirplaneModeOn) {
-
             binding.tvTitle.text = dialogProperties.onAirplaneModeTitle
             binding.tvMessage.text = dialogProperties.onAirplaneModeMessage
 
@@ -72,9 +75,7 @@ class NoInternetDialogPendulum private constructor(
             } else {
                 hideTurnOffAirplaneModeButtonViews()
             }
-
         } else {
-
             binding.tvTitle.text = dialogProperties.noInternetConnectionTitle
             binding.tvMessage.text = dialogProperties.noInternetConnectionMessage
 
@@ -87,7 +88,6 @@ class NoInternetDialogPendulum private constructor(
             } else {
                 hideNoInternetButtonViews()
             }
-
         }
 
         updateMessageLayoutParams()
@@ -104,7 +104,6 @@ class NoInternetDialogPendulum private constructor(
             }
 
         if (NoInternetUtils.isAirplaneModeOn(activity)) {
-
             val airplaneStart = AnimationUtils.loadAnimation(activity, R.anim.airplane_start)
             airplaneStart.interpolator = AccelerateDecelerateInterpolator()
             val airplaneEnd = AnimationUtils.loadAnimation(activity, R.anim.airplane_end)
@@ -129,7 +128,6 @@ class NoInternetDialogPendulum private constructor(
             })
 
             binding.imgAirplane.animation = airplaneStart
-
         }
     }
 
@@ -163,33 +161,25 @@ class NoInternetDialogPendulum private constructor(
 
     override fun onClick(v: View?) {
         v?.also {
-
             when (it.id) {
                 R.id.btn_wifi_on -> {
-
                     NoInternetUtils.turnOnWifi(context)
-
                 }
 
                 R.id.btn_mobile_data_on -> {
-
                     NoInternetUtils.turnOnMobileData(context)
-
                 }
 
                 R.id.btn_airplane_off -> {
-
                     NoInternetUtils.turnOffAirplaneMode(context)
-
                 }
             }
-
         }
     }
 
     class Builder(
         private val activity: Activity,
-        private val lifecycle: Lifecycle
+        private val lifecycle: Lifecycle,
     ) {
         val dialogProperties = DialogPropertiesPendulum()
 

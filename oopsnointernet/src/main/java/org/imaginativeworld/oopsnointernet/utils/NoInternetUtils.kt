@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2019-2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.utils
 
 import android.content.ActivityNotFoundException
@@ -93,5 +97,4 @@ object NoInternetUtils {
             Toast.makeText(context, "It cannot open settings!", Toast.LENGTH_LONG).show()
         }
     }
-
 }

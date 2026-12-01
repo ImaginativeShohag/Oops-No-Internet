@@ -1,5 +1,8 @@
-package org.imaginativeworld.oopsnointernet.sample
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
 
+package org.imaginativeworld.oopsnointernet.sample
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -25,15 +28,15 @@ class MainActivity : AppCompatActivity() {
             binding.fabThemeToggle.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,
-                    R.drawable.ic_round_bedtime_24
-                )
+                    R.drawable.ic_round_bedtime_24,
+                ),
             )
         } else {
             binding.fabThemeToggle.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,
-                    R.drawable.ic_round_wb_sunny_24
-                )
+                    R.drawable.ic_round_wb_sunny_24,
+                ),
             )
         }
 

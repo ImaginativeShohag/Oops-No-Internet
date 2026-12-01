@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 @file:JvmName("Utils")
 
 package org.imaginativeworld.oopsnointernet.utils
@@ -66,12 +70,12 @@ fun Window.fixWidth(layoutWidthInDp: Int, layoutTotalHorizontalMarginInDp: Int) 
     if (widthDp < (layoutWidthInDp + layoutTotalHorizontalMarginInDp)) {
         setLayout(
             (widthDp - layoutTotalHorizontalMarginInDp).toPx(context),
-            FrameLayout.LayoutParams.WRAP_CONTENT
+            FrameLayout.LayoutParams.WRAP_CONTENT,
         )
     } else {
         setLayout(
             layoutWidthInDp.toFloat().toPx(context),
-            FrameLayout.LayoutParams.WRAP_CONTENT
+            FrameLayout.LayoutParams.WRAP_CONTENT,
         )
     }
 }

@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020-2021 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.sample
 
 import android.os.Bundle
@@ -32,10 +36,9 @@ class KotlinExampleActivity : AppCompatActivity() {
 
         when (type) {
             Constants.TYPE_DIALOG_PENDULUM -> {
-
                 noInternetDialogPendulum = NoInternetDialogPendulum.Builder(
                     this,
-                    lifecycle
+                    lifecycle,
                 ).apply {
                     dialogProperties.apply {
                         connectionCallback = object : ConnectionCallback { // Optional
@@ -60,14 +63,12 @@ class KotlinExampleActivity : AppCompatActivity() {
                         showAirplaneModeOffButtons = true // Optional
                     }
                 }.build()
-
             }
 
             Constants.TYPE_DIALOG_SIGNAL -> {
-
                 noInternetDialogSignal = NoInternetDialogSignal.Builder(
                     this,
-                    lifecycle
+                    lifecycle,
                 ).apply {
                     dialogProperties.apply {
                         connectionCallback = object : ConnectionCallback { // Optional
@@ -92,14 +93,12 @@ class KotlinExampleActivity : AppCompatActivity() {
                         showAirplaneModeOffButtons = true // Optional
                     }
                 }.build()
-
             }
 
             Constants.TYPE_SNACKBAR_FIRE -> {
-
                 noInternetSnackbarFire = NoInternetSnackbarFire.Builder(
                     binding.mainContainer,
-                    lifecycle
+                    lifecycle,
                 ).apply {
                     snackbarProperties.apply {
                         connectionCallback = object : ConnectionCallback { // Optional
@@ -116,7 +115,6 @@ class KotlinExampleActivity : AppCompatActivity() {
                         snackbarDismissActionText = "OK" // Optional
                     }
                 }.build()
-
             }
         }
 

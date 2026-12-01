@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.dialogs.base
 
 import android.app.Activity
@@ -43,28 +47,21 @@ abstract class BaseNoInternetDialog(
                 }
 
                 override fun onConnected() {
-
                     connectionCallback?.hasActiveConnection(true)
 
                     dismiss()
-
                 }
 
                 override fun onDisconnected(isAirplaneModeOn: Boolean) {
-
                     connectionCallback?.hasActiveConnection(false)
 
                     show()
-
                 }
 
                 override fun onStop() {
-
                     destroy()
-
                 }
-
-            }
+            },
         )
     }
 
@@ -164,5 +161,4 @@ abstract class BaseNoInternetDialog(
      * Thing to do on destroy dialog.
      */
     internal abstract fun onDestroy()
-
 }

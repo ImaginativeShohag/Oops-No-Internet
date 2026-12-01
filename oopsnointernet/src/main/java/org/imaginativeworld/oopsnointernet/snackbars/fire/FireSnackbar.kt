@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.snackbars.fire
 
 import android.text.TextUtils
@@ -16,7 +20,7 @@ import org.imaginativeworld.oopsnointernet.databinding.SnackbarFireBinding
 class FireSnackbar private constructor(
     parent: ViewGroup,
     private val binding: SnackbarFireBinding,
-    callback: com.google.android.material.snackbar.ContentViewCallback
+    callback: com.google.android.material.snackbar.ContentViewCallback,
 ) : BaseTransientBottomBar<FireSnackbar>(parent, binding.root, callback) {
 
     private var hasAction: Boolean = false
@@ -25,8 +29,8 @@ class FireSnackbar private constructor(
         getView().setBackgroundColor(
             ContextCompat.getColor(
                 view.context,
-                android.R.color.transparent
-            )
+                android.R.color.transparent,
+            ),
         )
         getView().setPadding(0, 0, 0, 0)
 
@@ -131,7 +135,6 @@ class FireSnackbar private constructor(
             // If we reach here then we didn't find a CoL or a suitable content view so we'll fallback
             return fallback
         }
-
     }
 
     /**

@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020-2021 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.dialogs.signal
 
 import android.animation.ValueAnimator
@@ -16,7 +20,7 @@ import kotlin.random.Random
 class NoInternetDialogSignal private constructor(
     private val activity: Activity,
     lifecycle: Lifecycle,
-    private val dialogProperties: DialogPropertiesSignal
+    private val dialogProperties: DialogPropertiesSignal,
 ) : BaseNoInternetDialog(activity, lifecycle, dialogProperties, R.style.Dialog_Signal),
     View.OnClickListener {
 
@@ -85,7 +89,6 @@ class NoInternetDialogSignal private constructor(
         initViewsForAnimation()
 
         if (isAirplaneModeOn) {
-
             binding.tvTitle.text = dialogProperties.onAirplaneModeTitle
             binding.tvMessage.text = dialogProperties.onAirplaneModeMessage
 
@@ -98,9 +101,7 @@ class NoInternetDialogSignal private constructor(
             } else {
                 hideTurnOffAirplaneModeButtonViews()
             }
-
         } else {
-
             binding.tvTitle.text = dialogProperties.noInternetConnectionTitle
             binding.tvMessage.text = dialogProperties.noInternetConnectionMessage
 
@@ -113,7 +114,6 @@ class NoInternetDialogSignal private constructor(
             } else {
                 hideNoInternetButtonViews()
             }
-
         }
 
         updateMessageLayoutParams()
@@ -312,33 +312,25 @@ class NoInternetDialogSignal private constructor(
 
     override fun onClick(v: View?) {
         v?.also {
-
             when (it.id) {
                 R.id.btn_wifi_on -> {
-
                     NoInternetUtils.turnOnWifi(context)
-
                 }
 
                 R.id.btn_mobile_data_on -> {
-
                     NoInternetUtils.turnOnMobileData(context)
-
                 }
 
                 R.id.btn_airplane_off -> {
-
                     NoInternetUtils.turnOffAirplaneMode(context)
-
                 }
             }
-
         }
     }
 
     class Builder(
         private val activity: Activity,
-        private val lifecycle: Lifecycle
+        private val lifecycle: Lifecycle,
     ) {
         val dialogProperties = DialogPropertiesSignal()
 

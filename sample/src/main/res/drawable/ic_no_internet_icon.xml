@@ -1,3 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+-->
+
 <vector android:height="200dp" android:viewportHeight="153.44078"
     android:viewportWidth="153.44077" android:width="200dp" xmlns:android="http://schemas.android.com/apk/res/android">
     <path android:fillColor="#fffaf0"
