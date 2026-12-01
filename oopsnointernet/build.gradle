@@ -1,16 +1,16 @@
 plugins {
     id 'com.android.library'
-    id 'kotlin-android'
-    id "com.vanniktech.maven.publish" version "0.28.0"
+    id "com.vanniktech.maven.publish" version "0.37.0"
+    id "org.jetbrains.dokka" version "$dokka_version"
 }
 
 android {
     namespace 'org.imaginativeworld.oopsnointernet'
-    compileSdk 34
+    compileSdk 37
 
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 34
+        minSdkVersion 23
+        targetSdkVersion 37
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -22,33 +22,77 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-    implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.core:core-ktx:1.19.1'
 
     // UI
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation 'com.google.android.material:material:1.14.0'
 
     // Coroutine
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
 
     // Lifecycle
-    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.11.1"
+}
+
+mavenPublishing {
+    // Configure Maven Central
+
+    publishToMavenCentral(true)
+    signAllPublications()
+
+    // Configure the POM
+
+    coordinates("org.imaginativeworld.oopsnointernet", "oopsnointernet", "2.0.0")
+
+    pom {
+        name = "Oops! No Internet!"
+        description = "A simple no Internet dialog and snackbar, which will automatically appear and disappear based on Internet connectivity status."
+        inceptionYear = "2020"
+        url = "https://github.com/ImaginativeShohag/Oops-No-Internet"
+
+        licenses {
+            license {
+                name = "The Apache Software License, Version 2.0"
+                url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+                distribution = "repo"
+            }
+        }
+
+        developers {
+            developer {
+                id = "ImaginativeShohag"
+                name = "Md. Mahmudul Hasan Shohag"
+                url = "https://github.com/ImaginativeShohag"
+            }
+        }
+
+        scm {
+            url = "https://github.com/ImaginativeShohag/Oops-No-Internet"
+            connection = "scm:git:git://github.com/ImaginativeShohag/Oops-No-Internet.git"
+            developerConnection = "scm:git:ssh://git@github.com/ImaginativeShohag/Oops-No-Internet.git"
+        }
+    }
+}
+
+dokka {
+    pluginsConfiguration.html {
+        footerMessage.set("Copyright © 2020 Md. Mahmudul Hasan Shohag")
+    }
 }
