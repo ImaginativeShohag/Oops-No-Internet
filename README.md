@@ -293,7 +293,7 @@ The icons and images used in the sample project are from freepik.com and flatico
 * **Fixed:** `NoInternetSnackbarFire` no longer shows an outdated message after resuming.
 * **Fixed:** `FireSnackbar` is no longer hidden when the action text is empty.
 * **Changed:** AndroidX, Material Components, Coroutines and other dependencies upgraded to the latest version.
-* **Changed:** Android Gradle Plugin 9.5.3 (with built-in Kotlin), Kotlin 2.4.21 and Gradle 9.9.3.
+* **Changed:** Android Gradle Plugin 9.5.3 (with built-in Kotlin), Kotlin 2.4.21 and Gradle 9.6.0.
 * **Changed:** Migrated to Dokka Gradle Plugin v2. API docs are now generated with `./gradlew :dokkaGenerate`.
 
 ### 2.0.0
