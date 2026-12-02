@@ -294,6 +294,7 @@ The icons and images used in the sample project are from freepik.com and flatico
 * **Fixed:** `FireSnackbar` is no longer hidden when the action text is empty.
 * **Changed:** AndroidX, Material Components, Coroutines and other dependencies upgraded to the latest version.
 * **Changed:** Android Gradle Plugin 9.5.3 (with built-in Kotlin), Kotlin 2.4.21 and Gradle 9.6.0.
+* **New:** Added a [privacy policy](docs/privacy-policy.md).
 * **Changed:** Migrated to Dokka Gradle Plugin v2. API docs are now generated with `./gradlew :dokkaGenerate`.
 
 ### 2.0.0
@@ -347,6 +348,10 @@ Airplane mode animation added to the dialog and known bugs fixed.
 ### 1.0.0
 
 The initial release of the library.
+
+## Privacy Policy
+
+The library does not collect any user data. See the privacy policy [here](docs/privacy-policy.md).
 
 ## Licence
 
