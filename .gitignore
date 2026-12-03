@@ -99,3 +99,6 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# Temporary API docs
+docs/api

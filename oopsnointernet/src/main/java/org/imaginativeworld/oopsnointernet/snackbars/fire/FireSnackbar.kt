@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.snackbars.fire
 
 import android.text.TextUtils
@@ -6,8 +10,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.FrameLayout
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.BaseTransientBottomBar
@@ -16,7 +18,7 @@ import org.imaginativeworld.oopsnointernet.databinding.SnackbarFireBinding
 class FireSnackbar private constructor(
     parent: ViewGroup,
     private val binding: SnackbarFireBinding,
-    callback: com.google.android.material.snackbar.ContentViewCallback
+    callback: com.google.android.material.snackbar.ContentViewCallback,
 ) : BaseTransientBottomBar<FireSnackbar>(parent, binding.root, callback) {
 
     private var hasAction: Boolean = false
@@ -25,8 +27,8 @@ class FireSnackbar private constructor(
         getView().setBackgroundColor(
             ContextCompat.getColor(
                 view.context,
-                android.R.color.transparent
-            )
+                android.R.color.transparent,
+            ),
         )
         getView().setPadding(0, 0, 0, 0)
 
@@ -59,14 +61,13 @@ class FireSnackbar private constructor(
          *     #LENGTH_LONG}, {@link #LENGTH_INDEFINITE}, or a custom duration in milliseconds.
          */
         fun make(
-            @NonNull view: View,
-            @NonNull text: CharSequence,
-            @Duration duration: Int
+            view: View,
+            text: CharSequence,
+            @Duration duration: Int,
         ): FireSnackbar {
-
             val parent = view.findSuitableParent()
                 ?: throw IllegalArgumentException(
-                    "No suitable parent found from the given view. Please provide a valid view."
+                    "No suitable parent found from the given view. Please provide a valid view.",
                 )
 
             val inflater = LayoutInflater.from(parent.context)
@@ -83,18 +84,16 @@ class FireSnackbar private constructor(
                     override fun animateContentOut(delay: Int, duration: Int) {
                         /* no-op */
                     }
-
-                })
+                },
+            )
             snackbar.setText(text)
             snackbar.duration = duration
             snackbar.animationMode = ANIMATION_MODE_FADE
             snackbar.addCallback(object : BaseCallback<FireSnackbar>() {
                 override fun onDismissed(transientBottomBar: FireSnackbar?, event: Int) {
-
                 }
 
                 override fun onShown(transientBottomBar: FireSnackbar?) {
-
                 }
             })
 
@@ -131,7 +130,6 @@ class FireSnackbar private constructor(
             // If we reach here then we didn't find a CoL or a suitable content view so we'll fallback
             return fallback
         }
-
     }
 
     /**
@@ -151,12 +149,12 @@ class FireSnackbar private constructor(
      * @param listener callback to be invoked when the action is clicked
      */
     fun setAction(
-        @Nullable text: CharSequence,
-        @Nullable listener: View.OnClickListener?
+        text: CharSequence,
+        listener: View.OnClickListener?,
     ): FireSnackbar {
         val actionView = binding.btnAction
         if (TextUtils.isEmpty(text) || listener == null) {
-            binding.root.visibility = View.GONE
+            actionView.visibility = View.GONE
             actionView.setOnClickListener(null)
             hasAction = false
         } else {
@@ -179,15 +177,12 @@ class FireSnackbar private constructor(
      * @param listener callback to be invoked when the action is clicked
      */
     fun setAction(
-        @Nullable text: CharSequence,
-        @Nullable listener: (View) -> Unit
-    ): FireSnackbar {
-        return setAction(
-            text,
-            View.OnClickListener {
-                listener.invoke(view)
-            }
-        )
-    }
-
+        text: CharSequence,
+        listener: (View) -> Unit,
+    ): FireSnackbar = setAction(
+        text,
+        View.OnClickListener {
+            listener.invoke(view)
+        },
+    )
 }

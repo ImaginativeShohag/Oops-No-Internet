@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.snackbars.fire
 
 import android.view.ViewGroup
@@ -33,55 +37,47 @@ class NoInternetSnackbarFire(
                 }
 
                 override fun onConnected() {
-
                     connectionCallback?.hasActiveConnection(true)
 
                     dismiss()
-
                 }
 
                 override fun onDisconnected(isAirplaneModeOn: Boolean) {
-
                     connectionCallback?.hasActiveConnection(false)
 
                     show()
-
                 }
 
                 override fun onStop() {
-
                     destroy()
-
                 }
-
-            }
+            },
         )
     }
 
     private fun getSnackbar(): FireSnackbar? {
         if (snackBar == null) {
-
             val isAirplaneModeOn = NoInternetUtils.isAirplaneModeOn(applicationContext)
 
             snackBar = FireSnackbar.make(
                 parent,
-                if (isAirplaneModeOn)
+                if (isAirplaneModeOn) {
                     snackbarProperties.onAirplaneModeMessage
-                else
-                    snackbarProperties.noInternetConnectionMessage,
-                snackbarProperties.duration
+                } else {
+                    snackbarProperties.noInternetConnectionMessage
+                },
+                snackbarProperties.duration,
             ).apply {
-
                 // Update action button
                 if (snackbarProperties.showActionToDismiss) {
                     setAction(
-                        snackbarProperties.snackbarDismissActionText
+                        snackbarProperties.snackbarDismissActionText,
                     ) {
                         // dismiss
                     }
                 } else {
                     setAction(
-                        snackbarProperties.snackbarActionText
+                        snackbarProperties.snackbarActionText,
                     ) {
                         if (isAirplaneModeOn) {
                             NoInternetUtils.turnOffAirplaneMode(context)
@@ -90,31 +86,24 @@ class NoInternetSnackbarFire(
                         }
                     }
                 }
-
             }
-
         }
 
         return snackBar
     }
 
     fun dismiss() {
-        getSnackbar()?.dismiss()
+        snackBar?.dismiss()
 
         snackBar = null
     }
 
     fun show() {
-        if (NoInternetUtils.isAirplaneModeOn(applicationContext))
-            snackbarProperties.onAirplaneModeMessage
-        else
-            snackbarProperties.noInternetConnectionMessage
-
         getSnackbar()?.show()
     }
 
     fun destroy() {
-        getSnackbar()?.dismiss()
+        dismiss()
     }
 
     /**
@@ -133,7 +122,7 @@ class NoInternetSnackbarFire(
 
     class Builder(
         private val parent: ViewGroup,
-        private val lifecycle: Lifecycle
+        private val lifecycle: Lifecycle,
     ) {
         val snackbarProperties = SnackbarPropertiesFire(
             connectionCallback = null,
@@ -143,17 +132,13 @@ class NoInternetSnackbarFire(
             parent.context.getString(R.string.default_airplane_mode_snackbar_message),
             snackbarActionText = parent.context.getString(R.string.settings),
             showActionToDismiss = false,
-            snackbarDismissActionText = parent.context.getString(R.string.ok)
+            snackbarDismissActionText = parent.context.getString(R.string.ok),
         )
 
-        fun build(): NoInternetSnackbarFire {
-            return NoInternetSnackbarFire(
-                parent,
-                lifecycle,
-                snackbarProperties
-            )
-        }
-
+        fun build(): NoInternetSnackbarFire = NoInternetSnackbarFire(
+            parent,
+            lifecycle,
+            snackbarProperties,
+        )
     }
-
 }

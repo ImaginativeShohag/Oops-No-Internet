@@ -1,3 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+-->
+
 <resources>
     <string name="app_name">Oops! No Internet! Sample</string>
     <string name="go_back">Go back</string>

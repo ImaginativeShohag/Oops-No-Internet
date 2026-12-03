@@ -1,5 +1,8 @@
-package org.imaginativeworld.oopsnointernet.sample
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
 
+package org.imaginativeworld.oopsnointernet.sample
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -25,15 +28,15 @@ class MainActivity : AppCompatActivity() {
             binding.fabThemeToggle.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,
-                    R.drawable.ic_round_bedtime_24
-                )
+                    R.drawable.ic_round_bedtime_24,
+                ),
             )
         } else {
             binding.fabThemeToggle.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,
-                    R.drawable.ic_round_wb_sunny_24
-                )
+                    R.drawable.ic_round_wb_sunny_24,
+                ),
             )
         }
 
@@ -47,39 +50,34 @@ class MainActivity : AppCompatActivity() {
             } else if (checkedId == R.id.radio_snackbar_fire) {
                 selectedType = Constants.TYPE_SNACKBAR_FIRE
             }
-
         }
 
         binding.fabThemeToggle.setOnClickListener {
-
             if (isNightMode()) {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
             } else {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
             }
-
         }
 
         binding.btnKotlin.setOnClickListener {
-
-            startActivity(Intent(this, KotlinExampleActivity::class.java)
-                .apply {
-                    this.putExtra(Constants.KEY_TYPE, selectedType)
-                })
-
+            startActivity(
+                Intent(this, KotlinExampleActivity::class.java)
+                    .apply {
+                        this.putExtra(Constants.KEY_TYPE, selectedType)
+                    },
+            )
         }
 
         binding.btnJava.setOnClickListener {
-
-            startActivity(Intent(this, JavaExampleActivity::class.java)
-                .apply {
-                    this.putExtra(Constants.KEY_TYPE, selectedType)
-                })
-
+            startActivity(
+                Intent(this, JavaExampleActivity::class.java)
+                    .apply {
+                        this.putExtra(Constants.KEY_TYPE, selectedType)
+                    },
+            )
         }
     }
 
-    private fun isNightMode(): Boolean {
-        return resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-    }
+    private fun isNightMode(): Boolean = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 }

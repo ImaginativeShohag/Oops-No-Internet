@@ -5,7 +5,7 @@ Simple no Internet dialogs and snackbar, which will automatically appear and dis
 [![Developer](https://img.shields.io/badge/Maintainer-ImaginativeShohag-green)](https://github.com/ImaginativeShohag)
 [![GitHub release](https://img.shields.io/github/release/ImaginativeShohag/Oops-No-Internet.svg)](https://github.com/ImaginativeShohag/Oops-No-Internet/releases)
 [![Android Arsenal]( https://img.shields.io/badge/Android%20Arsenal-Oops!%20No%20Internet!-green.svg?style=flat)]( https://android-arsenal.com/details/1/8005 )
-[![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=21)
+[![API](https://img.shields.io/badge/API-23%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=23)
 
 ## Previews
 
@@ -29,7 +29,7 @@ Simple no Internet dialogs and snackbar, which will automatically appear and dis
 
 ## Types
 
-The library provides `NoInternetObserveComponent`, a simple lifecycle component. The purpose of the component is to provide an easy way to notify about the  Internet connection connectivity change. It gives a simple interface to connect with any elements (`Dialog`, `Snackbar`, etc.) with ease.
+The library provides `NoInternetObserveComponent`, a simple [lifecycle-aware component](https://developer.android.com/topic/libraries/architecture/lifecycle). The purpose of the component is to provide an easy way to notify about the  Internet connection connectivity change. It gives a simple interface to connect with any elements (`Dialog`, `Snackbar`, etc.) with ease. You can also use the `BaseNoInternetDialog` class to easily create custom no Internet dialog.
 The library currently provides two `Dialogs` and a `Snackbar` out of the box for no Internet notification.
 
 ### No Internet Dialogs
@@ -53,8 +53,8 @@ android {
     // ...
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 }
 
@@ -62,21 +62,21 @@ dependencies {
     // ...
     
     // Material Components for Android. Replace the version with the latest version of Material Components library.
-    implementation 'com.google.android.material:material:1.2.1'
+    implementation 'com.google.android.material:material:1.14.0'
 
-    implementation 'org.imaginativeworld.oopsnointernet:oopsnointernet:2.0.0'
+    implementation 'org.imaginativeworld.oopsnointernet:oopsnointernet:2.1.0'
 }
 ```
 
-**Note 0.** Minimum SDK for this library is **API 21** (Android 5.0 Lollipop).
+**Note 0.** Minimum SDK for this library is **API 23** (Android 6.0 Marshmallow), and your application has to use **compileSdk 37** or higher.
 
-**Note 1.** Your application have to use **AndroidX** to use this library.
+**Note 1.** Your application has to use **AndroidX** to use this library.
 
-**Note 2.** Your have to use **\*.MaterialComponents.\*** in you styles.
+**Note 2.** You have to use **\*.MaterialComponents.\*** in your styles.
 
 ### Finally
 
-Just initialize any of the `NoInternetDialog*` and/or `NoInternetSnackbar*` using the builder in `onCreate()`, thats all! :)
+Just initialize any of the `NoInternetDialog*` and/or `NoInternetSnackbar*` using the builder in `onCreate()`, that's all! :)
 
 The `NoInternetDialog*` and/or `NoInternetSnackbar*` will then automatically appear when no active Internet connection found and disappear otherwise.
 
@@ -92,7 +92,7 @@ class MainActivity : AppCompatActivity() {
         // ...
 
         // No Internet Dialog: Pendulum
-		NoInternetDialogPendulum.Builder(
+        NoInternetDialogPendulum.Builder(
             this,
             lifecycle
         ).apply {
@@ -184,7 +184,7 @@ public class Main2Activity extends AppCompatActivity {
         // ...
         
         // No Internet Dialog: Pendulum
-		NoInternetDialogPendulum.Builder builder = new NoInternetDialogPendulum.Builder(
+        NoInternetDialogPendulum.Builder builder = new NoInternetDialogPendulum.Builder(
             this,
             getLifecycle()
         );
@@ -284,22 +284,44 @@ The icons and images used in the sample project are from freepik.com and flatico
 
 ## Changelog
 
+### 2.1.0
+
+* ⚠️ **Breaking:** Minimum SDK raised from API 21 to **API 23** (Android 6.0 Marshmallow), as required by the latest AndroidX and Material Components.
+* ⚠️ Applications using the library must now compile against **API 37** (`compileSdk 37`). The library is now compiled for Java 17.
+* **Fixed:** `ConnectionCallback` is now always called on the main thread when the connection comes back.
+* **Fixed:** The dialogs and snackbar no longer appear because of an outdated check after the connection is back.
+* **Fixed:** `NoInternetSnackbarFire` no longer shows an outdated message after resuming.
+* **Fixed:** `FireSnackbar` is no longer hidden when the action text is empty.
+* **Fixed:** The connection check now trusts Android's own network validation, so the dialogs no longer appear where `google.com` is blocked.
+* **Fixed:** `NoInternetUtils.hasActiveInternetConnection()` returned `false` on a working connection, because Google now answers `204`.
+* **Fixed:** The connectivity check now times out when the server stops responding, and always closes its connection.
+* **Fixed:** Calling `start()` more than once no longer leaves extra network callbacks registered.
+* **Fixed:** The background work and lifecycle observer are released when the lifecycle is destroyed.
+* **New:** `NoInternetUtils.hasValidatedConnection()` checks whether Android has validated the active network.
+* **Changed:** AndroidX, Material Components, Coroutines and other dependencies upgraded to the latest version.
+* **Changed:** Android Gradle Plugin 9.5.3 (with built-in Kotlin), Kotlin 2.4.21 and Gradle 9.6.0.
+* **New:** Added a [privacy policy](docs/privacy-policy.md).
+* **Changed:** Migrated to Dokka Gradle Plugin v2. API docs are now generated with `./gradlew :dokkaGenerate`.
+
 ### 2.0.0
 
 We move our library from **jitpack.io** to **maven** repository. So no need to add any repositories for using the library.
 
 We changed the file structures and re-right the whole library. So you have to do a little refactoring to use version 2 of the library. Just follow the samples, you will get it. Or add an issue if there any problem to migrate.
 
-The library now provides a simple lifecycle component for observing the Internet connection changes. It can be used with any kind of custom elements.
+The library now provides a simple lifecycle-aware component for observing the Internet connection changes. It can be used with any kind of custom elements.
 
 We provide two out of the box dialogs and a snackbar implementation.
 
 Notable other changes:
 
+* **New:** `NoInternetObserveComponent` lifecycle-aware component added.
+* **New:** Custom no Internet dialogs can be easily created using `BaseNoInternetDialog` class.
 * **Changed:** Previous `NoInternetDialog` now `NoInternetDialogPendulum`.
 * **New:** New `NoInternetDialogSignal` dialog added.
 * **Removed:** `NoInternetSnackbar` removed.
 * **New:** New `NoInternetSnackbarFire` added.
+* **New:** All the dialogs and snackbar are dark-mode ready.
 
 ### 1.1.4 & 1.1.5
 
@@ -332,6 +354,10 @@ Airplane mode animation added to the dialog and known bugs fixed.
 ### 1.0.0
 
 The initial release of the library.
+
+## Privacy Policy
+
+The library does not collect any user data. See the privacy policy [here](docs/privacy-policy.md).
 
 ## Licence
 

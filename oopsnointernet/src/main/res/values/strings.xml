@@ -1,3 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright © 2019-2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+-->
+
 <resources>
     <string name="library_name">Oops! No Internet!</string>
     <string name="default_title">No Internet</string>

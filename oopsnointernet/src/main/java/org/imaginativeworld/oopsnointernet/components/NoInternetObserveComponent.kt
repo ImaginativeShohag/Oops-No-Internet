@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020-2026 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.components
 
 import android.content.Context
@@ -12,21 +16,26 @@ import androidx.lifecycle.OnLifecycleEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.imaginativeworld.oopsnointernet.utils.LogUtils
 import org.imaginativeworld.oopsnointernet.utils.NoInternetUtils
+import kotlin.coroutines.CoroutineContext
 
 class NoInternetObserveComponent(
     private val applicationContext: Context,
-    lifecycle: Lifecycle,
-    private val listener: NoInternetObserverListener
+    private val lifecycle: Lifecycle,
+    private val listener: NoInternetObserverListener,
 ) : LifecycleObserver {
 
     companion object {
         private const val TAG = "NoInternetObserveComponent"
     }
 
-    private val coroutineScope = CoroutineScope(Dispatchers.IO)
+    // A failed job must not cancel the scope, or later checks would never run.
+    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var currentJob: Job? = null
 
     private var connectivityManager: ConnectivityManager =
@@ -46,10 +55,14 @@ class NoInternetObserveComponent(
 
         updateConnection()
 
+        // A second start() without stop() keeps the registered callback. Registering another
+        // would leak it, and Android limits each app to about 100 callbacks.
+        if (connectivityManagerCallback != null) return
+
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> {
                 connectivityManager.registerDefaultNetworkCallback(
-                    getConnectivityManagerCallback()
+                    getConnectivityManagerCallback(),
                 )
             }
 
@@ -60,11 +73,10 @@ class NoInternetObserveComponent(
                     .addTransportType(android.net.NetworkCapabilities.TRANSPORT_ETHERNET)
                 connectivityManager.registerNetworkCallback(
                     builder.build(),
-                    getConnectivityManagerCallback()
+                    getConnectivityManagerCallback(),
                 )
             }
         }
-
     }
 
     private fun updateConnection() {
@@ -86,12 +98,14 @@ class NoInternetObserveComponent(
         LogUtils.d(TAG, "getConnectivityManagerCallback")
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-
             connectivityManagerCallback = object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) {
                     LogUtils.d(TAG, "onAvailable(): $network")
 
-                    listener.onConnected()
+                    // The callback runs on a background thread, but the listener updates views.
+                    launchJob(Dispatchers.Main) {
+                        listener.onConnected()
+                    }
                 }
 
                 override fun onLost(network: Network) {
@@ -115,16 +129,32 @@ class NoInternetObserveComponent(
     private fun checkInternetAndInvokeListener() {
         LogUtils.d(TAG, "checkInternetAndInvokeListener")
 
-        currentJob = coroutineScope.launch {
-            val hasActiveConnection = NoInternetUtils.isConnectedToInternet(applicationContext)
-                    && NoInternetUtils.hasActiveInternetConnection()
+        launchJob(Dispatchers.IO) {
+            // Trust Android's own validation first, so blocked google.com doesn't mean offline.
+            val hasActiveConnection = NoInternetUtils.hasValidatedConnection(applicationContext) ||
+                (
+                    NoInternetUtils.isConnectedToInternet(applicationContext) &&
+                        NoInternetUtils.hasActiveInternetConnection()
+                    )
 
-            if (!hasActiveConnection) {
-                launch(Dispatchers.Main) {
+            // Report both results: this job may have replaced a pending onConnected.
+            withContext(Dispatchers.Main) {
+                if (hasActiveConnection) {
+                    listener.onConnected()
+                } else {
                     listener.onDisconnected(NoInternetUtils.isAirplaneModeOn(applicationContext))
                 }
             }
         }
+    }
+
+    /**
+     * Replace the running job, so that an outdated connection state never reaches the listener.
+     */
+    @Synchronized
+    private fun launchJob(context: CoroutineContext, block: suspend CoroutineScope.() -> Unit) {
+        currentJob?.cancel()
+        currentJob = coroutineScope.launch(context, block = block)
     }
 
     /**
@@ -133,6 +163,11 @@ class NoInternetObserveComponent(
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun start() {
         LogUtils.d(TAG, "start")
+
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.INITIALIZED)) {
+            LogUtils.d(TAG, "start(): the lifecycle is destroyed")
+            return
+        }
 
         listener.onStart()
 
@@ -146,19 +181,38 @@ class NoInternetObserveComponent(
     fun stop() {
         LogUtils.d(TAG, "stop")
 
-        connectivityManagerCallback?.let {
-            try {
-                connectivityManager.unregisterNetworkCallback(it)
-            } catch (e: Exception) {
-                /* no-op */
-            }
-        }
+        unregisterCallback()
 
         currentJob?.cancel()
 
         listener.onStop()
     }
 
+    /**
+     * Release the coroutine scope and the lifecycle observer.
+     */
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    fun destroy() {
+        LogUtils.d(TAG, "destroy")
+
+        unregisterCallback()
+
+        coroutineScope.cancel()
+
+        lifecycle.removeObserver(this)
+    }
+
+    private fun unregisterCallback() {
+        connectivityManagerCallback?.let {
+            try {
+                connectivityManager.unregisterNetworkCallback(it)
+            } catch (e: IllegalArgumentException) {
+                // The callback is not registered.
+            }
+        }
+
+        connectivityManagerCallback = null
+    }
 
     interface NoInternetObserverListener {
         fun onStart()

@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.dialogs.base
 
 import android.app.Activity
@@ -18,16 +22,19 @@ abstract class BaseNoInternetDialog(
     private val activity: Activity,
     private val lifecycle: Lifecycle,
     private val dialogProperties: BaseDialogProperties,
-    @StyleRes themeResId: Int
-) : Dialog(activity, themeResId), LifecycleObserver {
+    @StyleRes themeResId: Int,
+) : Dialog(activity, themeResId),
+    LifecycleObserver {
+
+    private companion object {
+        private const val TAG = "BaseNoInternetDialog"
+    }
 
     constructor(
         activity: Activity,
         lifecycle: Lifecycle,
-        dialogProperties: BaseDialogProperties
+        dialogProperties: BaseDialogProperties,
     ) : this(activity, lifecycle, dialogProperties, 0)
-
-    private val TAG = "BaseNoInternetDialog"
 
     private var noInternetObserveComponent: NoInternetObserveComponent
 
@@ -43,28 +50,21 @@ abstract class BaseNoInternetDialog(
                 }
 
                 override fun onConnected() {
-
                     connectionCallback?.hasActiveConnection(true)
 
                     dismiss()
-
                 }
 
                 override fun onDisconnected(isAirplaneModeOn: Boolean) {
-
                     connectionCallback?.hasActiveConnection(false)
 
                     show()
-
                 }
 
                 override fun onStop() {
-
                     destroy()
-
                 }
-
-            }
+            },
         )
     }
 
@@ -164,5 +164,4 @@ abstract class BaseNoInternetDialog(
      * Thing to do on destroy dialog.
      */
     internal abstract fun onDestroy()
-
 }

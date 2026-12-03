@@ -1,3 +1,7 @@
+/**
+ * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ */
+
 package org.imaginativeworld.oopsnointernet.snackbars.fire
 
 import com.google.android.material.snackbar.BaseTransientBottomBar
@@ -10,5 +14,5 @@ class SnackbarPropertiesFire(
     var onAirplaneModeMessage: String,
     var snackbarActionText: String,
     var showActionToDismiss: Boolean,
-    var snackbarDismissActionText: String
+    var snackbarDismissActionText: String,
 )
