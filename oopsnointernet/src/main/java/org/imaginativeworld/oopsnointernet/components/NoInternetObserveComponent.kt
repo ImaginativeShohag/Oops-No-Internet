@@ -1,5 +1,5 @@
 /**
- * Copyright © 2020 Md. Mahmudul Hasan Shohag. All rights reserved.
+ * Copyright © 2020-2026 Md. Mahmudul Hasan Shohag. All rights reserved.
  */
 
 package org.imaginativeworld.oopsnointernet.components
@@ -16,6 +16,8 @@ import androidx.lifecycle.OnLifecycleEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.imaginativeworld.oopsnointernet.utils.LogUtils
@@ -24,7 +26,7 @@ import kotlin.coroutines.CoroutineContext
 
 class NoInternetObserveComponent(
     private val applicationContext: Context,
-    lifecycle: Lifecycle,
+    private val lifecycle: Lifecycle,
     private val listener: NoInternetObserverListener,
 ) : LifecycleObserver {
 
@@ -32,7 +34,8 @@ class NoInternetObserveComponent(
         private const val TAG = "NoInternetObserveComponent"
     }
 
-    private val coroutineScope = CoroutineScope(Dispatchers.IO)
+    // A failed job must not cancel the scope, or later checks would never run.
+    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var currentJob: Job? = null
 
     private var connectivityManager: ConnectivityManager =
@@ -51,6 +54,10 @@ class NoInternetObserveComponent(
         LogUtils.d(TAG, "initReceivers")
 
         updateConnection()
+
+        // A second start() without stop() keeps the registered callback. Registering another
+        // would leak it, and Android limits each app to about 100 callbacks.
+        if (connectivityManagerCallback != null) return
 
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> {
@@ -123,8 +130,12 @@ class NoInternetObserveComponent(
         LogUtils.d(TAG, "checkInternetAndInvokeListener")
 
         launchJob(Dispatchers.IO) {
-            val hasActiveConnection = NoInternetUtils.isConnectedToInternet(applicationContext) &&
-                NoInternetUtils.hasActiveInternetConnection()
+            // Trust Android's own validation first, so blocked google.com doesn't mean offline.
+            val hasActiveConnection = NoInternetUtils.hasValidatedConnection(applicationContext) ||
+                (
+                    NoInternetUtils.isConnectedToInternet(applicationContext) &&
+                        NoInternetUtils.hasActiveInternetConnection()
+                    )
 
             // Report both results: this job may have replaced a pending onConnected.
             withContext(Dispatchers.Main) {
@@ -153,6 +164,11 @@ class NoInternetObserveComponent(
     fun start() {
         LogUtils.d(TAG, "start")
 
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.INITIALIZED)) {
+            LogUtils.d(TAG, "start(): the lifecycle is destroyed")
+            return
+        }
+
         listener.onStart()
 
         initReceivers()
@@ -165,17 +181,37 @@ class NoInternetObserveComponent(
     fun stop() {
         LogUtils.d(TAG, "stop")
 
-        connectivityManagerCallback?.let {
-            try {
-                connectivityManager.unregisterNetworkCallback(it)
-            } catch (e: Exception) {
-                /* no-op */
-            }
-        }
+        unregisterCallback()
 
         currentJob?.cancel()
 
         listener.onStop()
+    }
+
+    /**
+     * Release the coroutine scope and the lifecycle observer.
+     */
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    fun destroy() {
+        LogUtils.d(TAG, "destroy")
+
+        unregisterCallback()
+
+        coroutineScope.cancel()
+
+        lifecycle.removeObserver(this)
+    }
+
+    private fun unregisterCallback() {
+        connectivityManagerCallback?.let {
+            try {
+                connectivityManager.unregisterNetworkCallback(it)
+            } catch (e: IllegalArgumentException) {
+                // The callback is not registered.
+            }
+        }
+
+        connectivityManagerCallback = null
     }
 
     interface NoInternetObserverListener {

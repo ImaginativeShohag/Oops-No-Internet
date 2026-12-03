@@ -10,7 +10,6 @@ plugins {
     id 'com.android.library' version '9.5.3' apply false
     // AGP 9 has built-in Kotlin; declaring KGP here only upgrades the bundled version.
     id 'org.jetbrains.kotlin.android' version "$kotlin_version" apply false
-    id 'com.google.devtools.ksp' version '2.3.14' apply false
     id 'com.diffplug.spotless' version '8.12.0'
     id "org.jetbrains.dokka" version "$dokka_version"
 }

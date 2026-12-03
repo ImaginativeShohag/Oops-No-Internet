@@ -292,6 +292,12 @@ The icons and images used in the sample project are from freepik.com and flatico
 * **Fixed:** The dialogs and snackbar no longer appear because of an outdated check after the connection is back.
 * **Fixed:** `NoInternetSnackbarFire` no longer shows an outdated message after resuming.
 * **Fixed:** `FireSnackbar` is no longer hidden when the action text is empty.
+* **Fixed:** The connection check now trusts Android's own network validation, so the dialogs no longer appear where `google.com` is blocked.
+* **Fixed:** `NoInternetUtils.hasActiveInternetConnection()` returned `false` on a working connection, because Google now answers `204`.
+* **Fixed:** The connectivity check now times out when the server stops responding, and always closes its connection.
+* **Fixed:** Calling `start()` more than once no longer leaves extra network callbacks registered.
+* **Fixed:** The background work and lifecycle observer are released when the lifecycle is destroyed.
+* **New:** `NoInternetUtils.hasValidatedConnection()` checks whether Android has validated the active network.
 * **Changed:** AndroidX, Material Components, Coroutines and other dependencies upgraded to the latest version.
 * **Changed:** Android Gradle Plugin 9.5.3 (with built-in Kotlin), Kotlin 2.4.21 and Gradle 9.6.0.
 * **New:** Added a [privacy policy](docs/privacy-policy.md).

@@ -2,7 +2,7 @@
 
 **Oops! No Internet!** (Android library)
 
-**Effective date:** 2 December 2026
+**Effective date:** 3 December 2026
 
 This Privacy Policy explains how the open-source Android library **Oops! No Internet!**
 (the "Library") handles data. The Library is developed by **Md. Mahmudul Hasan Shohag**
@@ -21,7 +21,8 @@ Host App's own privacy policy governs how that app handles user data.
 - We do not receive, collect, store, sell or share any personal or sensitive user data through the Library.
 - The Library has no servers, user accounts, advertising, analytics, tracking or crash-reporting code.
 - The Library reads the device's connection status and airplane mode setting to decide what to show.
-- To confirm that a connection works, the Library sends a request to `https://www.google.com`.
+- To confirm that a connection works, the Library uses Android's own network validation. Only when
+  Android has not validated the network does it send a request to `https://www.google.com`.
 
 ## Data we collect
 
@@ -39,8 +40,10 @@ uses this only in memory, to show or hide its dialogs and snackbar, and passes t
 
 ### Connectivity check
 
-When the device reports a network connection, the Library may check that the connection really works
-by requesting `https://www.google.com` over HTTPS. Host Apps can also run this check themselves with
+When a network is lost, the Library checks whether another connection works. It first asks Android
+whether it has validated the active network, which needs no extra request. If Android has not
+validated it but the device still reports a connection, the Library requests `https://www.google.com`
+over HTTPS. Host Apps can also run this check themselves with
 `NoInternetUtils.hasActiveInternetConnection()`. The request carries no personal data and no data
 from the Host App, and its response is used only to decide whether the device is online. As with any
 internet request, Google may receive:
