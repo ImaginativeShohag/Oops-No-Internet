@@ -17,6 +17,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.imaginativeworld.oopsnointernet.utils.LogUtils
 import org.imaginativeworld.oopsnointernet.utils.NoInternetUtils
 import kotlin.coroutines.CoroutineContext
@@ -125,8 +126,11 @@ class NoInternetObserveComponent(
             val hasActiveConnection = NoInternetUtils.isConnectedToInternet(applicationContext) &&
                 NoInternetUtils.hasActiveInternetConnection()
 
-            if (!hasActiveConnection) {
-                launch(Dispatchers.Main) {
+            // Report both results: this job may have replaced a pending onConnected.
+            withContext(Dispatchers.Main) {
+                if (hasActiveConnection) {
+                    listener.onConnected()
+                } else {
                     listener.onDisconnected(NoInternetUtils.isAirplaneModeOn(applicationContext))
                 }
             }
